@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDYPLAN AI – Ôn tập có kiểm chứng</title>
+<style>
+:root{--navy:#172554;--blue:#3157c8;--pale:#eef3ff;--ink:#182238;--muted:#68738a;--line:#e4e9f2;--bg:#f6f8fc;--green:#16845b;--amber:#a86608;--red:#b63c45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#172554,#3157c8);color:white;padding:26px max(22px,calc((100% - 1180px)/2)) 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:22px}
+h1{font-size:25px;margin:0;letter-spacing:-.5px}header p{margin:8px 0 0;color:#dce5ff;max-width:760px}
+.wrap{max-width:1180px;margin:22px auto;padding:0 18px}
+.notice{background:#fff8e8;border:1px solid #f2dfb6;color:#704d12;border-radius:12px;padding:12px 15px;margin-bottom:18px;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:white;color:#4d5870;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:650}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #1d31500a}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+h2{font-size:19px;margin:0 0 5px}h3{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px;color:#34405a}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d8deea;border-radius:9px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #3157c822;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:13px}
+.btn.secondary{background:#edf1fb;color:#2b438d}.btn.ghost{background:white;color:#3d4b68;border:1px solid var(--line)}.btn.danger{background:#fff0f0;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:15px;background:#f7f9ff;border:1px solid #e7ecf8;border-radius:12px}.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f9fd;color:#526078;font-weight:700}td select,td input{min-width:100px;padding:7px;font-size:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf1f8;color:#526078}.tag.ok{background:#e7f6ef;color:var(--green)}.tag.warn{background:#fff3df;color:var(--amber)}.tag.bad{background:#ffeded;color:var(--red)}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{margin-top:0}
+.meter{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden}.meter span{display:block;height:100%;background:var(--green);width:0}
+.small{font-size:12px;color:var(--muted)}.checkrow{display:flex;align-items:center;gap:8px}.checkrow input{width:auto}
+.prompt{white-space:pre-wrap;background:#f7f9fd;border:1px solid var(--line);padding:12px;border-radius:9px;font-size:12px;max-height:220px;overflow:auto}
+footer{text-align:center;color:#8992a5;font-size:12px;padding:30px 10px}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}header{padding:22px 18px}.wrap{padding:0 12px}.tab{font-size:12px;padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">📚</div><div><h1>STUDYPLAN AI</h1><div style="font-size:12px;color:#dce5ff">HỆ THỐNG LẬP KẾ HOẠCH ÔN TẬP CÓ KIỂM CHỨNG</div></div></div>
+ <p>Lập kế hoạch cá nhân hóa · Kiểm chứng theo tài liệu gốc · Theo dõi tiến độ học tập</p>
+</header>
+<main class="wrap">
+ <div class="notice"><b>Nguyên tắc sử dụng:</b> AI chỉ đề xuất. Người học cần kiểm tra lịch, đối chiếu kiến thức với tài liệu gốc và phê duyệt trước khi áp dụng. Dữ liệu trên website được lưu trong trình duyệt hiện tại.</div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="overview">Tổng quan</button>
+  <button class="tab" data-tab="plan">A · Lập kế hoạch</button>
+  <button class="tab" data-tab="verify">B · Kiểm chứng kiến thức</button>
+  <button class="tab" data-tab="progress">Theo dõi tiến độ</button>
+ </nav>
+
+ <section class="panel active" id="overview">
+  <div class="grid">
+   <div class="card span-12"><h2>Không gian ôn tập của bạn</h2><p class="sub">Theo dõi nhanh kế hoạch, nhiệm vụ và nội dung cần xác minh.</p>
+    <div class="stats">
+     <div class="stat"><b id="sSessions">0</b><span>Phiên học đã tạo</span></div>
+     <div class="stat"><b id="sDone">0</b><span>Phiên đã hoàn thành</span></div>
+     <div class="stat"><b id="sVerify">0</b><span>Nội dung đã kiểm chứng</span></div>
+     <div class="stat"><b id="sNeed">0</b><span>Nội dung cần kiểm tra</span></div>
+    </div>
+   </div>
+   <div class="card span-8"><h3>Tiến độ hoàn thành kế hoạch</h3><div class="meter"><span id="overallBar"></span></div><p class="small" id="overallText">Chưa có phiên học nào.</p><h3 style="margin-top:20px">Việc cần ưu tiên</h3><div id="priorityList" class="empty">Chưa có dữ liệu. Hãy tạo kế hoạch ôn tập ở mục A.</div></div>
+   <div class="card span-4"><h3>Quy trình sử dụng</h3>
+    <ol class="small" style="padding-left:19px;line-height:2"><li>Nhập thông tin học tập.</li><li>Tạo và kiểm tra lịch dự thảo.</li><li>Đối chiếu nội dung với tài liệu gốc.</li><li>Học, tự kiểm tra và ghi kết quả.</li><li>Điều chỉnh theo tiến độ thực tế.</li></ol>
+    <button class="btn secondary" onclick="switchTab('plan')">Bắt đầu lập kế hoạch →</button>
+   </div>
+   <div class="card span-12"><h3>Nguyên tắc kiểm chứng</h3><p class="small">Mọi nội dung kiến thức dùng để ôn tập cần ghi tên tài liệu và trang/mục/đoạn đối chiếu. Nếu chưa tìm thấy căn cứ, đặt trạng thái <b>CẦN KIỂM TRA</b> và chưa dùng làm kiến thức chính thức.</p></div>
+  </div>
+ </section>
+
+ <section class="panel" id="plan">
+  <div class="grid">
+   <div class="card span-4">
+    <h2>Thông tin đầu vào</h2><p class="sub">Điền dữ liệu thực tế; không để hệ thống tự đoán ngày thi hoặc thời gian rảnh.</p>
+    <label for="course">Tên môn học</label><input id="course" placeholder="Ví dụ: Văn hóa Việt Nam trong kỷ nguyên số">
+    <label for="exam">Ngày kiểm tra / ngày thi</label><input id="exam" type="date">
+    <div class="row"><div><label for="minutes">Thời lượng mỗi ngày (phút)</label><input id="minutes" type="number" min="15" max="600" value="90"></div><div><label for="startTime">Giờ bắt đầu</label><input id="startTime" type="time" value="19:00"></div></div>
+    <label for="busy">Ngày không thể học (cách nhau bằng dấu phẩy)</label><input id="busy" placeholder="Ví dụ: 2026-12-05, 2026-12-08">
+    <label for="topics">Danh sách chủ đề và mức độ tự tin</label><textarea id="topics" placeholder="Mỗi dòng một chủ đề, theo mẫu: Tên chủ đề | tốt / trung bình / cần ôn nhiều&#10;Ví dụ: Khái niệm văn hóa | trung bình&#10;Các đặc trưng văn hóa | cần ôn nhiều"></textarea>
+    <button class="btn" onclick="generatePlan()">Tạo lịch ôn tập dự thảo</button>
+    <p class="small">Lịch được phân bổ từ ngày mai đến trước ngày thi, bỏ qua ngày bận đã khai báo. Hãy kiểm tra và chỉnh sửa trước khi phê duyệt.</p>
+   </div>
+   <div class="card span-8">
+    <h2>Kế hoạch ôn tập</h2><p class="sub">Mỗi phiên có ngày/giờ, thời lượng, chủ đề, mục tiêu và sản phẩm đầu ra.</p>
+    <div class="actions"><button class="btn secondary" onclick="approvePlan()">Phê duyệt các phiên đã chọn</button><button class="btn ghost" onclick="exportCSV()">Xuất bảng CSV</button></div>
+    <div id="planTable" class="empty">Chưa có kế hoạch. Nhập thông tin ở khung bên trái để bắt đầu.</div>
+   </div>
+   <div class="card span-12"><h3>Prompt gửi ChatGPT để lập kế hoạch chi tiết</h3><p class="small">Có thể sao chép prompt dưới đây, gửi vào ChatGPT cùng tài liệu môn học để yêu cầu AI đề xuất kế hoạch. Đầu ra AI vẫn cần được bạn kiểm tra.</p><div class="prompt" id="planPrompt">Bạn là trợ lý hỗ trợ lập kế hoạch ôn tập. Chỉ sử dụng thông tin tôi cung cấp. Trước tiên, hãy tổng hợp môn học, ngày kiểm tra, các chủ đề cần ôn, tài liệu, lịch cố định, thời gian rảnh và mức độ tự tin của tôi. Hãy hỏi lại nếu thiếu dữ liệu quan trọng, không tự tạo ngày thi hoặc thời gian rảnh. Sau đó, chia nội dung thành các nhiệm vụ nhỏ và đề xuất lịch ôn tập theo thứ tự ưu tiên. Mỗi phiên phải có ngày/giờ, thời lượng, chủ đề, mục tiêu và kết quả cần hoàn thành. Bố trí thời gian nghỉ và khoảng dự phòng. Trình bày lịch dưới dạng bảng để tôi kiểm tra và chỉnh sửa trước khi sử dụng.</div><button class="btn secondary" onclick="copyText('planPrompt')">Sao chép prompt</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="verify">
+  <div class="grid">
+   <div class="card span-4">
+    <h2>Thêm nội dung cần kiểm chứng</h2><p class="sub">Ghi rõ căn cứ trong tài liệu gốc.</p>
+    <label for="vTopic">Môn học / chủ đề</label><input id="vTopic" placeholder="Tên chủ đề">
+    <label for="vClaim">Nội dung / câu hỏi / đáp án cần đối chiếu</label><textarea id="vClaim" placeholder="Nhập nội dung cần kiểm chứng"></textarea>
+    <label for="vSource">Tên tài liệu gốc</label><input id="vSource" placeholder="Tên giáo trình, bài giảng...">
+    <div class="row"><div><label for="vPage">Trang / mục / đoạn</label><input id="vPage" placeholder="Ví dụ: trang 12, mục 2.1"></div><div><label for="vStatus">Trạng thái</label><select id="vStatus"><option>Cần kiểm tra</option><option>Đã kiểm chứng</option><option>Cần chỉnh sửa</option></select></div></div>
+    <label for="vChecker">Người xác nhận</label><input id="vChecker" placeholder="Tên người kiểm tra">
+    <button class="btn" onclick="addVerification()">Lưu nội dung</button>
+   </div>
+   <div class="card span-8"><h2>Sổ kiểm chứng</h2><p class="sub">Không sử dụng nội dung sai lệch hoặc chưa có căn cứ để học như kiến thức chính thức.</p><div id="verifyTable" class="empty">Chưa có nội dung kiểm chứng.</div></div>
+   <div class="card span-12"><h3>Prompt tạo câu hỏi bám sát tài liệu</h3><div class="prompt" id="quizPrompt">Bạn là trợ lý hỗ trợ ôn tập. Chỉ sử dụng tài liệu tôi cung cấp. Hãy tóm tắt các ý chính theo từng chủ đề và tạo câu hỏi tự kiểm tra bám sát nội dung tài liệu. Với mỗi câu hỏi, hãy đưa ra đáp án và chỉ rõ căn cứ tại trang/mục/đoạn nào. Nếu không tìm thấy căn cứ, ghi “CẦN KIỂM TRA”, không tự tạo thông tin. Tách riêng phần câu hỏi và phần đáp án để tôi có thể tự làm trước. Cuối cùng, lập bảng gồm: chủ đề, câu hỏi, đáp án, căn cứ tài liệu và trạng thái kiểm chứng.</div><button class="btn secondary" onclick="copyText('quizPrompt')">Sao chép prompt</button></div>
+   <div class="card span-12"><h3>Tự kiểm tra kiến thức</h3><p class="sub">Thêm câu hỏi và đáp án đã được đối chiếu từ tài liệu. Đáp án được ẩn để bạn tự trả lời trước.</p>
+    <div class="row"><div><label for="qText">Câu hỏi</label><textarea id="qText" placeholder="Nhập câu hỏi"></textarea></div><div><label for="aText">Đáp án và căn cứ</label><textarea id="aText" placeholder="Đáp án + tài liệu/trang/mục"></textarea></div></div>
+    <button class="btn" onclick="addQuestion()">Thêm câu hỏi</button><div id="quizList" style="margin-top:12px"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="progress">
+  <div class="grid">
+   <div class="card span-12"><h2>Nhật ký học tập</h2><p class="sub">Cập nhật theo kết quả thực tế sau mỗi phiên học. Điểm tự kiểm tra không được tự dự đoán.</p><div id="progressTable" class="empty">Chưa có phiên học để theo dõi.</div></div>
+   <div class="card span-12"><h3>Đề xuất điều chỉnh</h3><p class="small">Các chủ đề chưa hoàn thành hoặc có kết quả tự kiểm tra thấp nên được ưu tiên ôn lại. Hệ thống chỉ tổng hợp dữ liệu bạn đã nhập; bạn là người quyết định thay đổi lịch.</p><div id="adjustments" class="empty">Chưa có dữ liệu tiến độ.</div></div>
+   <div class="card span-12"><div class="actions"><button class="btn secondary" onclick="exportCSV()">Xuất dữ liệu kế hoạch</button><button class="btn ghost" onclick="resetData()">Xóa dữ liệu trên trình duyệt</button></div><p class="small">Lưu ý: dữ liệu được lưu trên trình duyệt và thiết bị này, không tự đồng bộ sang tài khoản Google hoặc thiết bị khác.</p></div>
+  </div>
+ </section>
+</main>
+<footer>STUDYPLAN AI · Sản phẩm mẫu phục vụ học tập và thử nghiệm dự án</footer>
+<script>
+const $=id=>document.getElementById(id);
+let data={sessions:[],verifications:[],questions:[]};
+try{data=JSON.parse(localStorage.getItem('studyplan_data'))||data}catch(e){}
+function save(){localStorage.setItem('studyplan_data',JSON.stringify(data));render()}
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateISO(d){return d.toISOString().slice(0,10)}
+function generatePlan(){
+ const course=$('course').value.trim(), exam=$('exam').value, mins=Number($('minutes').value), time=$('startTime').value, topicsRaw=$('topics').value.trim();
+ if(!course||!exam||!topicsRaw||!time||!mins){alert('Vui lòng nhập môn học, ngày thi, chủ đề, thời lượng và giờ bắt đầu.');return}
+ const today=new Date();today.setHours(0,0,0,0);const end=new Date(exam+'T00:00:00');
+ if(end<=today){alert('Ngày kiểm tra phải sau ngày hôm nay.');return}
+ const topics=topicsRaw.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{let p=line.split('|');return {name:p[0].trim(),level:(p[1]||'trung bình').trim().toLowerCase()}})
+ const busy=$('busy').value.split(',').map(x=>x.trim()).filter(Boolean);
+ let days=[];for(let d=new Date(today.getTime()+86400000);d<end;d.setDate(d.getDate()+1)){let iso=dateISO(d);if(!busy.includes(iso))days.push(iso)}
+ if(!days.length){alert('Không có ngày học khả dụng trước ngày thi. Hãy kiểm tra ngày thi hoặc ngày bận.');return}
+ const weight=t=>t.level.includes('cần')?3:t.level.includes('trung')?2:1;
+ topics.sort((a,b)=>weight(b)-weight(a));
+ const count=Math.max(days.length,topics.length), newSessions=[];
+ for(let i=0;i<count;i++){
+  let topic=topics[i%topics.length], day=days[Math.min(days.length-1,Math.floor(i*days.length/count))];
+  newSessions.push({id:Date.now()+'_'+i,course,date:day,time,duration:mins,topic:topic.name,level:topic.level,objective:'Ôn và giải thích lại các ý chính của chủ đề: '+topic.name,output:'Ghi lại tóm tắt ngắn và hoàn thành câu hỏi tự kiểm tra',approved:false,done:false,actual:'',score:'',note:''})
+ }
+ data.sessions=newSessions;save();$('planTable').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderPlan(){
+ if(!data.sessions.length){$('planTable').innerHTML='<div class="empty">Chưa có kế hoạch. Nhập thông tin ở khung bên trái để bắt đầu.</div>';return}
+ let rows=data.sessions.map(s=>`<tr><td><input type="checkbox" aria-label="Chọn phiên" data-approve="${s.id}" ${s.approved?'checked':''}></td><td><input type="date" data-field="date" data-id="${s.id}" value="${esc(s.date)}"></td><td><input type="time" data-field="time" data-id="${s.id}" value="${esc(s.time)}"></td><td><input type="number" min="15" data-field="duration" data-id="${s.id}" value="${esc(s.duration)}"></td><td><input data-field="topic" data-id="${s.id}" value="${esc(s.topic)}"></td><td>${esc(s.objective)}<br><span class="small">${esc(s.output)}</span></td><td><span class="tag ${s.approved?'ok':'warn'}">${s.approved?'Đã duyệt':'Bản dự thảo'}</span></td><td><button class="btn danger" style="margin:0;padding:6px 8px" onclick="deleteSession('${s.id}')">Xóa</button></td></tr>`).join('');
+ $('planTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Chọn</th><th>Ngày</th><th>Giờ</th><th>Phút</th><th>Chủ đề</th><th>Mục tiêu / sản phẩm</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="small">Có thể sửa ngày, giờ, thời lượng và chủ đề trực tiếp trong bảng trước khi phê duyệt.</p>`;
+ $('planTable').querySelectorAll('[data-field]').forEach(el=>el.addEventListener('change',()=>{let s=data.sessions.find(x=>x.id===el.dataset.id);if(s){s[el.dataset.field]=el.value;s.approved=false;save()}}));
+}
+function approvePlan(){let selected=[...document.querySelectorAll('[data-approve]:checked')].map(x=>x.dataset.approve);if(!selected.length){alert('Hãy chọn ít nhất một phiên muốn phê duyệt.');return}selected.forEach(id=>{let s=data.sessions.find(x=>x.id===id);if(s)s.approved=true});save();alert('Đã phê duyệt các phiên được chọn. Chỉ các phiên đã duyệt mới được xem là lịch chính thức.')}
+function deleteSession(id){data.sessions=data.sessions.filter(s=>s.id!==id);save()}
+function addVerification(){
+ let topic=$('vTopic').value.trim(),claim=$('vClaim').value.trim(),source=$('vSource').value.trim(),page=$('vPage').value.trim();
+ if(!topic||!claim){alert('Cần nhập chủ đề và nội dung cần kiểm chứng.');return}
+ data.verifications.push({id:Date.now(),topic,claim,source,page,status:$('vStatus').value,checker:$('vChecker').value.trim()});['vTopic','vClaim','vSource','vPage','vChecker'].forEach(id=>$(id).value='');$('vStatus').value='Cần kiểm tra';save()
+}
+function addQuestion(){let q=$('qText').value.trim(),a=$('aText').value.trim();if(!q||!a){alert('Hãy nhập cả câu hỏi và đáp án/căn cứ.');return}data.questions.push({id:Date.now(),q,a,show:false});$('qText').value='';$('aText').value='';save()}
+function copyText(id){let t=$(id).innerText;navigator.clipboard?.writeText(t).then(()=>alert('Đã sao chép prompt.')).catch(()=>alert('Trình duyệt không cho phép sao chép tự động. Hãy chọn và sao chép nội dung prompt.'))}
+function exportCSV(){if(!data.sessions.length){alert('Chưa có dữ liệu kế hoạch để xuất.');return}let cols=['Môn học','Ngày','Giờ','Thời lượng dự kiến','Chủ đề','Mục tiêu','Sản phẩm đầu ra','Đã phê duyệt','Hoàn thành','Thời lượng thực tế','Kết quả tự kiểm tra','Ghi chú'];let lines=[cols,...data.sessions.map(s=>[s.course,s.date,s.time,s.duration,s.topic,s.objective,s.output,s.approved?'Có':'Không',s.done?'Có':'Không',s.actual,s.score,s.note])];let csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='studyplan_tien_do.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu đã lưu trên trình duyệt này?')){data={sessions:[],verifications:[],questions:[]};save()}}
+function renderVerify(){
+ if(!data.verifications.length){$('verifyTable').innerHTML='<div class="empty">Chưa có nội dung kiểm chứng.</div>'}else{$('verifyTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Chủ đề / nội dung</th><th>Nguồn và vị trí</th><th>Trạng thái</th><th>Người xác nhận</th><th></th></tr></thead><tbody>${data.verifications.map(v=>`<tr><td><b>${esc(v.topic)}</b><br>${esc(v.claim)}</td><td>${esc(v.source||'Chưa ghi nguồn')}<br>${esc(v.page||'Chưa ghi trang/mục')}</td><td><select data-vstatus="${v.id}"><option ${v.status==='Cần kiểm tra'?'selected':''}>Cần kiểm tra</option><option ${v.status==='Đã kiểm chứng'?'selected':''}>Đã kiểm chứng</option><option ${v.status==='Cần chỉnh sửa'?'selected':''}>Cần chỉnh sửa</option></select></td><td>${esc(v.checker||'Chưa ghi')}</td><td><button class="btn danger" style="margin:0;padding:6px 8px" onclick="deleteVerification(${v.id})">Xóa</button></td></tr>`).join('')}</tbody></table></div>`;$('verifyTable').querySelectorAll('[data-vstatus]').forEach(el=>el.addEventListener('change',()=>{let v=data.verifications.find(x=>x.id==el.dataset.vstatus);if(v){v.status=el.value;save()}}))}
+ $('quizList').innerHTML=data.questions.length?data.questions.map(q=>`<div class="card" style="margin-bottom:9px"><b>${esc(q.q)}</b><div class="actions" style="margin-top:8px"><button class="btn secondary" style="margin:0" onclick="toggleAnswer(${q.id})">${q.show?'Ẩn đáp án':'Xem đáp án'}</button><button class="btn danger" style="margin:0" onclick="deleteQuestion(${q.id})">Xóa</button></div>${q.show?`<p class="small" style="white-space:pre-wrap;margin-top:10px">${esc(q.a)}</p>`:''}</div>`).join(''):'<div class="empty">Chưa có câu hỏi. Hãy thêm câu hỏi đã được đối chiếu với tài liệu gốc.</div>'
+}
+function deleteVerification(id){data.verifications=data.verifications.filter(v=>v.id!==id);save()}
+function toggleAnswer(id){let q=data.questions.find(x=>x.id===id);if(q){q.show=!q.show;renderVerify()}}
+function deleteQuestion(id){data.questions=data.questions.filter(q=>q.id!==id);save()}
+function renderProgress(){
+ if(!data.sessions.length){$('progressTable').innerHTML='<div class="empty">Chưa có phiên học để theo dõi.</div>';$('adjustments').innerHTML='<div class="empty">Chưa có dữ liệu tiến độ.</div>';return}
+ $('progressTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Ngày / chủ đề</th><th>Trạng thái học</th><th>Phút thực tế</th><th>Kết quả tự kiểm tra (số câu đúng/tổng)</th><th>Ghi chú / việc cần làm tiếp</th></tr></thead><tbody>${data.sessions.map(s=>`<tr><td>${esc(s.date)}<br><b>${esc(s.topic)}</b><br><span class="small">${esc(s.course)}</span></td><td><label class="checkrow"><input type="checkbox" data-done="${s.id}" ${s.done?'checked':''}> Hoàn thành</label><span class="small">${s.approved?'Đã duyệt':'Chưa duyệt'}</span></td><td><input type="number" min="0" data-progress="actual" data-id="${s.id}" value="${esc(s.actual)}" placeholder="Phút"></td><td><input data-progress="score" data-id="${s.id}" value="${esc(s.score)}" placeholder="Ví dụ: 8/10"></td><td><input data-progress="note" data-id="${s.id}" value="${esc(s.note)}" placeholder="Ôn lại phần..."></td></tr>`).join('')}</tbody></table></div>`;
+ $('progressTable').querySelectorAll('[data-done]').forEach(el=>el.addEventListener('change',()=>{let s=data.sessions.find(x=>x.id===el.dataset.done);if(s){s.done=el.checked;save()}}));
+ $('progressTable').querySelectorAll('[data-progress]').forEach(el=>el.addEventListener('change',()=>{let s=data.sessions.find(x=>x.id===el.dataset.id);if(s){s[el.dataset.progress]=el.value;save()}}));
+ let todo=data.sessions.filter(s=>!s.done||s.note);$('adjustments').innerHTML=todo.length?'<ul>'+todo.map(s=>`<li><b>${esc(s.topic)}</b> – ${s.done?'Đã hoàn thành; xem lại ghi chú: '+esc(s.note):'Chưa hoàn thành; cân nhắc bố trí lại vào thời gian phù hợp.'}</li>`).join('')+'</ul>':'Tất cả phiên học đã được đánh dấu hoàn thành. Hãy kiểm tra lại kết quả tự kiểm tra và nguồn kiến thức.'
+}
+function render(){
+ renderPlan();renderVerify();renderProgress();
+ let total=data.sessions.length,done=data.sessions.filter(s=>s.done).length,verified=data.verifications.filter(v=>v.status==='Đã kiểm chứng').length,need=data.verifications.filter(v=>v.status!=='Đã kiểm chứng').length;
+ $('sSessions').textContent=total;$('sDone').textContent=done;$('sVerify').textContent=verified;$('sNeed').textContent=need;
+ $('overallBar').style.width=(total?done/total*100:0)+'%';$('overallText').textContent=total?`${done}/${total} phiên đã hoàn thành (${Math.round(done/total*100)}%).`:'Chưa có phiên học nào.';
+ let p=data.sessions.filter(s=>!s.done);$('priorityList').innerHTML=p.length?'<ul>'+p.slice(0,5).map(s=>`<li>${esc(s.date)} · ${esc(s.topic)} ${s.approved?'':'(chưa phê duyệt)'}</li>`).join('')+'</ul>':'Chưa có nhiệm vụ tồn đọng.'
+}
+render();
+</script>
+</body>
+</html>
